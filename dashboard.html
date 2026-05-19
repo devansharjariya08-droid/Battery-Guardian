@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — EV Guardian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Theme variables MUST load before dashboard styles -->
+  <link rel="stylesheet" href="css/themes.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+
+  <!-- Chart.js for all line charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+</head>
+
+<body data-theme="light">
+
+  <div class="dash-layout">
+    <!-- ═══════════════════════════════════════════
+         SIDEBAR NAVIGATION
+    ═══════════════════════════════════════════ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="sidebar-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <span>EV Guardian</span>
+        <button id="mobileCloseBtn" class="mobile-close-btn" style="display:none; margin-left:auto; background:none; border:none; color:var(--text); cursor:pointer;">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="sidebar-subtitle" style="padding-left: 0.5rem; font-size: 0.7rem; color: var(--text-muted); margin-top: -2rem; margin-bottom: 2rem;">AI-Powered EV Protection</div>
+      
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Dashboard
+        </a>
+        <a href="#telemetry" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Live Telemetry
+        </a>
+        <a href="#graphs" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Graph Section
+        </a>
+        <a href="#diagnostics" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          AI Diagnostics
+        </a>
+        <a href="#chargingPanel" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Charging Analytics
+        </a>
+        <a href="#alertsPanel" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Alerts & Faults <span class="nav-badge">3</span>
+        </a>
+        <a href="#graphs" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 9.36l-7.19 7.19a2 2 0 0 1-2.83-2.83l7.19-7.19a6 6 0 0 1 9.36-7.94l-3.76 3.76z"></path></svg>
+          Predictive Maintenance
+        </a>
+        <a href="#diagnostics" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Vehicle Twin
+        </a>
+        <a href="#dashboard" class="nav-item">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Reports
+        </a>
+        <a href="#" class="nav-item" id="btnSettingsOpen">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-vehicle-card">
+        <div class="svc-header">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <div class="svc-info">
+            <span class="svc-title" id="displaySidebarName">Tesla Model Y</span>
+            <span class="svc-vin" id="displaySidebarVin">VIN: 7SAYGDEE3FF123456</span>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        <img src="assets/images/ev_transparent_twin_1779185048306.png" class="svc-img" id="displaySidebarPhoto" alt="Vehicle"/>
+        <div class="svc-status"><span class="pulse-dot"></span> Online</div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <span class="user-name">Admin User</span>
+            <span class="user-role">System Manager</span>
+          </div>
+          <button onclick="logout()" style="background: none; border: none; color: var(--text-muted); cursor: pointer; margin-left: auto;" title="Logout">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN WRAPPER
+    ═══════════════════════════════════════════ -->
+    <div class="dash-wrapper">
+      
+      <!-- HEADER -->
+      <header class="dash-header">
+        <div class="header-left" style="display:flex; align-items:center; gap:1rem;">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu" style="display:none; background:none; border:none; color:var(--text); cursor:pointer;">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-title-group">
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-subtitle">Real-time monitoring & AI-powered analytics</p>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <!-- Status Badges -->
+          <div class="status-badges">
+            <div class="status-badge">
+              <div class="sb-icon sb-green"><span class="pulse-dot"></span></div>
+              <div class="sb-text">
+                <span class="sb-title">Vehicle Online</span>
+                <span class="sb-val live-text" id="liveLabel">Live</span>
+              </div>
+            </div>
+            <div class="status-badge">
+              <div class="sb-icon sb-blue"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></div>
+              <div class="sb-text">
+                <span class="sb-title">Cloud Sync</span>
+                <span class="sb-val"><span class="pulse-dot" style="background: var(--blue)"></span>Connected</span>
+              </div>
+            </div>
+            <div class="status-badge">
+              <div class="sb-icon sb-purple"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+              <div class="sb-text">
+                <span class="sb-title">AI Engine</span>
+                <span class="sb-val active-text">Active</span>
+              </div>
+            </div>
+            <div class="status-badge">
+              <div class="sb-icon sb-gray"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+              <div class="sb-text">
+                <span class="sb-title">Last Update</span>
+                <span class="sb-val" id="valTimestamp">2 sec ago</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="theme-selector" style="display:flex; gap:0.5rem; margin-right:1rem;">
+            <button class="theme-btn" data-theme="light">☀️</button>
+            <button class="theme-btn" data-theme="dark">🌙</button>
+            <button class="theme-btn" data-theme="violet">💜</button>
+          </div>
+
+          <div class="header-notification">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-badge">3</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN DASHBOARD GRID -->
+      <main class="dash-main-grid">
+        
+        <!-- LEFT COLUMN: Main Metrics -->
+        <div class="main-column">
+          
+          <!-- Top Row: Vehicle Status & AI Health -->
+          <div class="row-top" id="dashboard">
+            <!-- Vehicle Status Card -->
+            <div class="premium-card vehicle-status-main">
+              <div class="vsm-left">
+                <!-- SVG Circular Gauge for SoC -->
+                <div class="circular-gauge-container">
+                  <svg class="circular-gauge" viewBox="0 0 100 100">
+                    <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="gauge-fill" id="svgGaugeSoc" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <div class="gc-val"><span id="valSoc">--</span><span class="gc-unit">%</span></div>
+                    <div class="gc-label">Battery SoC</div>
+                  </div>
+                </div>
+                <div class="vsm-status-badge">Charging</div>
+              </div>
+              <div class="vsm-right">
+                <div class="vsm-header">
+                  <div class="vsm-title"><span id="displayMainName">Tesla Model Y</span> <span class="badge-long-range">Long Range</span></div>
+                  <div class="vsm-subtitle">Vehicle Status</div>
+                  <div class="vsm-system-ok"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> All systems normal</div>
+                </div>
+                <img src="assets/images/ev_transparent_twin_1779185048306.png" class="vsm-img" id="displayMainPhoto" alt="EV Twin" />
+                <div class="vsm-metrics">
+                  <div class="vsm-metric">
+                    <div class="vsm-m-val"><span id="valRange">--</span><span class="vsm-m-unit">km</span></div>
+                    <div class="vsm-m-label">Est. Range</div>
+                  </div>
+                  <div class="vsm-metric">
+                    <div class="vsm-m-val"><span id="valTemp">--</span><span class="vsm-m-unit">°C</span></div>
+                    <div class="vsm-m-label">Battery Temp</div>
+                  </div>
+                  <div class="vsm-metric">
+                    <div class="vsm-m-val text-green" id="vsmHealthText">Excellent</div>
+                    <div class="vsm-m-label">Battery Health</div>
+                  </div>
+                  <div class="vsm-metric">
+                    <div class="vsm-m-val text-blue" id="vsmRiskText">Low</div>
+                    <div class="vsm-m-label">AI Risk Level</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Health Score Card -->
+            <div class="premium-card ai-health-main">
+              <h3 class="card-title">AI Health Score</h3>
+              <div class="semi-circle-gauge">
+                <svg viewBox="0 0 100 50" class="sc-svg">
+                  <path class="sc-bg" d="M 10 45 A 35 35 0 0 1 90 45" fill="none"/>
+                  <path class="sc-fill" id="svgGaugeSoh" d="M 10 45 A 35 35 0 0 1 90 45" fill="none" stroke-dasharray="110" stroke-dashoffset="110"/>
+                </svg>
+                <div class="sc-center-text">
+                  <div class="sc-val"><span id="valSoh">--</span><span class="sc-sub">/100</span></div>
+                  <div class="sc-status text-green" id="scHealthText">Excellent</div>
+                </div>
+              </div>
+              <div class="ai-confidence">AI Confidence: 96%</div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Live Telemetry (4 Mini Cards) -->
+          <div class="section-header" id="telemetry">
+             <h2 class="section-title">Live Telemetry</h2>
+          </div>
+          <div class="row-telemetry">
+            <div class="mini-card" id="cardVoltage">
+              <div class="mc-header">
+                <div class="mc-title">Battery Voltage</div>
+                <div class="mc-icon icon-green"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+              </div>
+              <div class="mc-val-big"><span id="valVoltageCard">--</span> <span class="mc-unit">V</span></div>
+            </div>
+
+            <div class="mini-card" id="cardCurrent">
+              <div class="mc-header">
+                <div class="mc-title">Current</div>
+                <div class="mc-icon icon-blue"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+              </div>
+              <div class="mc-val-big"><span id="valCurrentCard">--</span> <span class="mc-unit">A</span></div>
+            </div>
+
+            <div class="mini-card" id="cardTempCard">
+              <div class="mc-header">
+                <div class="mc-title">Temperature</div>
+                <div class="mc-icon icon-purple"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg></div>
+              </div>
+              <div class="mc-val-big"><span id="valTempCard">--</span> <span class="mc-unit">°C</span></div>
+            </div>
+
+            <div class="mini-card" id="cardSocMini">
+              <div class="mc-header">
+                <div class="mc-title">State of Charge</div>
+                <div class="mc-icon icon-green"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg></div>
+              </div>
+              <div class="mc-val-big"><span id="valSocMini">--</span> <span class="mc-unit">%</span></div>
+            </div>
+          </div>
+
+          <!-- Trend Charts (Large) -->
+          <div class="section-header" id="graphs">
+             <h2 class="section-title">Graph Section</h2>
+          </div>
+          <div class="row-graphs">
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">Voltage (V)</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartVoltage"></canvas></div>
+            </div>
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">Current (A)</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartCurrent"></canvas></div>
+            </div>
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">Temperature (°C)</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartTemp"></canvas></div>
+            </div>
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">State of Charge (%)</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartSoc"></canvas></div>
+            </div>
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">Anomaly Score</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartAnomaly"></canvas></div>
+            </div>
+            <div class="large-chart-card">
+              <div class="lcc-header"><h3 class="card-title">Remaining Useful Life</h3></div>
+              <div class="lcc-chart-wrap"><canvas id="chartRul"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Diagnostics & Twin -->
+          <div class="section-header" id="diagnostics">
+             <h2 class="section-title">AI Diagnostics & Vehicle Twin</h2>
+          </div>
+          <div class="row-bottom">
+            <div class="premium-card ai-diagnostics">
+              <h3 class="card-title">AI Diagnostics</h3>
+              <div class="aid-content">
+                <div class="aid-img-wrap">
+                  <img src="assets/images/ai_brain_chip_1779185064026.png" class="aid-img" alt="AI Brain"/>
+                </div>
+                <div class="aid-stats">
+                  <div class="aid-stat-row">
+                    <div class="aid-stat">
+                      <div class="aid-s-label">Anomaly Score</div>
+                      <div class="aid-s-val"><span id="valMlAnomaly">--</span></div>
+                      <div class="aid-s-sub">Normal Range</div>
+                    </div>
+                    <div class="aid-stat">
+                      <div class="aid-s-label">Remaining Useful Life</div>
+                      <div class="aid-s-val"><span id="valMlRul">--</span> <span class="mc-unit" style="font-size:0.7rem; margin-left:0;">Cycles</span></div>
+                      <div class="aid-s-sub text-green">Optimal</div>
+                    </div>
+                    <div class="aid-stat">
+                      <div class="aid-s-label">Degradation Rate</div>
+                      <div class="aid-s-val">0.38 <span class="mc-unit" style="font-size:0.7rem; margin-left:0;">%/month</span></div>
+                      <div class="aid-s-sub text-green">• Low</div>
+                    </div>
+                  </div>
+                  <div class="aid-stat-row" style="margin-top: 1.5rem;">
+                    <div class="aid-stat flex-2">
+                      <div class="aid-s-label">Prediction</div>
+                      <div class="aid-s-val text-green" style="font-size:0.9rem">No failure predicted</div>
+                      <div class="aid-s-sub">System healthy</div>
+                    </div>
+                    <div class="aid-stat flex-1">
+                      <div class="aid-s-label">Thermal Risk</div>
+                      <div class="aid-s-val text-green" id="thermalBadge" style="font-size:1.1rem; font-weight:700">Low</div>
+                      <div class="aid-s-sub text-green"><svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Safe operating range</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="premium-card ev-twin">
+              <h3 class="card-title">EV Digital Twin</h3>
+              <div class="evt-content">
+                <img src="assets/images/ev_transparent_twin_1779185048306.png" class="evt-img" alt="Digital Twin"/>
+                <!-- Thermal Markers -->
+                <div class="evt-marker" style="top: 20%; left: 10%;">
+                  <div class="evt-m-label">Front Motor</div>
+                  <div class="evt-m-val text-green">28 °C</div>
+                </div>
+                <div class="evt-marker" style="top: 80%; left: 10%;">
+                  <div class="evt-m-label">Power Electronics</div>
+                  <div class="evt-m-val text-green">30 °C</div>
+                </div>
+                <div class="evt-marker" style="top: 90%; left: 60%;">
+                  <div class="evt-m-label">Battery Pack</div>
+                  <div class="evt-m-val text-green">31 °C</div>
+                </div>
+                <div class="evt-marker" style="top: 10%; left: 80%;">
+                  <div class="evt-m-label">Rear Motor</div>
+                  <div class="evt-m-val text-green">29 °C</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Side Panels -->
+        <div class="right-column">
+          
+          <!-- Active Alerts -->
+          <div class="side-card alerts-panel-card" id="alertsPanel">
+            <div class="sc-header">
+              <h3 class="card-title">Active Alerts</h3>
+              <a href="#" class="view-all">View All (3)</a>
+            </div>
+            <div class="alerts-list-ui">
+              <div class="alert-item alert-critical">
+                <div class="alert-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+                <div class="alert-content">
+                  <div class="alert-title">High Temperature</div>
+                  <div class="alert-desc">Battery temperature exceeded safe threshold</div>
+                </div>
+                <div class="alert-meta">
+                  <div class="alert-time">10:24 AM</div>
+                  <div class="alert-badge badge-critical">Critical</div>
+                </div>
+              </div>
+              <div class="alert-item alert-warning">
+                <div class="alert-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+                <div class="alert-content">
+                  <div class="alert-title">Cell Imbalance</div>
+                  <div class="alert-desc">Detected imbalance in cell group 7</div>
+                </div>
+                <div class="alert-meta">
+                  <div class="alert-time">10:20 AM</div>
+                  <div class="alert-badge badge-warning">Warning</div>
+                </div>
+              </div>
+              <div class="alert-item alert-info">
+                <div class="alert-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
+                <div class="alert-content">
+                  <div class="alert-title">Fast Charge Event</div>
+                  <div class="alert-desc">High power DC charging detected</div>
+                </div>
+                <div class="alert-meta">
+                  <div class="alert-time">10:15 AM</div>
+                  <div class="alert-badge badge-info">Info</div>
+                </div>
+              </div>
+            </div>
+            <div id="alertsList" style="display:none;"></div> 
+          </div>
+
+          <!-- Charging Status -->
+          <div class="side-card" id="chargingPanel">
+            <h3 class="card-title">Charging Status</h3>
+            <div class="cs-status">
+              <span class="text-green font-medium" style="font-weight:600;">DC Fast Charging</span>
+              <span class="cs-active"><span class="pulse-dot"></span> Active</span>
+            </div>
+            <div class="cs-progress-wrap">
+              <div class="cs-progress-bar" style="width: 82%"></div>
+            </div>
+            <div class="cs-limits">
+              <span>82 kW</span>
+              <span>100 kW</span>
+            </div>
+            <div class="cs-stats">
+              <div class="cs-stat">
+                <div class="cs-s-label">Time Remaining</div>
+                <div class="cs-s-val">28 <span class="cs-s-unit">min</span></div>
+              </div>
+              <div class="cs-stat" style="text-align: right;">
+                <div class="cs-s-label">Energy Delivered</div>
+                <div class="cs-s-val">23.4 <span class="cs-s-unit">kWh</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Status -->
+          <div class="side-card">
+            <h3 class="card-title">System Status</h3>
+            <div class="sys-list">
+              <div class="sys-item">
+                <div class="sys-name"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="text-green"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> BMS</div>
+                <div class="sys-val text-green">Online</div>
+              </div>
+              <div class="sys-item">
+                <div class="sys-name"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="text-green"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> VCU</div>
+                <div class="sys-val text-green">Online</div>
+              </div>
+              <div class="sys-item">
+                <div class="sys-name"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="text-green"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Thermal System</div>
+                <div class="sys-val text-green">Online</div>
+              </div>
+              <div class="sys-item">
+                <div class="sys-name"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="text-green"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Charging System</div>
+                <div class="sys-val text-green">Online</div>
+              </div>
+              <div class="sys-item">
+                <div class="sys-name"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="text-green"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Sensors</div>
+                <div class="sys-val text-green">Online</div>
+              </div>
+              <div class="sys-item" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border)">
+                 <div class="sys-name" style="color: var(--text-muted)">Discharge Cycles</div>
+                 <div class="sys-val" id="valCycles" style="color: var(--text); font-weight:600">--</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw Data Feed (Debug/Fallback) -->
+          <div class="side-card" id="rawTelemetryPanel">
+            <h3 class="card-title">Live Raw Data</h3>
+            <div class="raw-data-container">
+              <table class="raw-data-table">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody id="rawDataList">
+                  <!-- Injected via JS -->
+                  <tr><td colspan="2" style="text-align:center; padding: 1rem; color: var(--text-muted);">Waiting for data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Vehicle Profile) -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Vehicle Settings</h3>
+        <button class="modal-close" id="settingsClose">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Vehicle Name</label>
+          <input type="text" id="inputVehicleName" value="Tesla Model Y" class="modal-input" />
+        </div>
+        <div class="form-group">
+          <label>VIN Number</label>
+          <input type="text" id="inputVehicleVin" value="7SAYGDEE3FF123456" class="modal-input" />
+        </div>
+        <div class="form-group">
+          <label>Vehicle Photo URL</label>
+          <input type="text" id="inputVehiclePhoto" value="assets/images/ev_transparent_twin_1779185048306.png" class="modal-input" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="settingsCancel">Cancel</button>
+        <button class="btn-save" id="settingsSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPTS — load order matters
+  ═══════════════════════════════════════════ -->
+  <script src="js/theme.js"></script>       <!-- 1. theme -->
+  <script src="js/auth.js"></script>        <!-- 2. auth -->
+  <script src="js/firebase-config.js"></script> <!-- 3. firebase setup -->
+  <script src="js/charts.js"></script>      <!-- 4. chart init -->
+  <script src="js/alerts.js"></script>      <!-- 5. alert thresholds -->
+  <script src="js/dashboard.js"></script>   <!-- 6. main data loop -->
+  <script src="js/nav.js"></script>         <!-- 7. navigation logic -->
+
+</body>
+</html>

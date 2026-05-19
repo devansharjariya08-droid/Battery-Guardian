@@ -1,0 +1,298 @@
+/* ============================================================
+   login.css — Split Layout for EV Guardian Login
+   ============================================================ */
+
+/* Light Theme Variables */
+:root {
+  --color-bg:       #f8fafc;
+  --color-surface:  #ffffff;
+  --color-border:   #e2e8f0;
+  --color-text:     #111827;
+  --color-muted:    #4b5563;
+  --color-accent:   #8BC34A; /* Corporate Green */
+  --color-accent-dark: #7cb042;
+  --color-danger:   #ef4444;
+  --font-body:      'Inter', system-ui, sans-serif;
+  --radius:         16px;
+  --shadow:         0 10px 40px -10px rgba(0,0,0,0.08);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  --color-bg:       #0f172a;
+  --color-surface:  #1e293b;
+  --color-border:   #334155;
+  --color-text:     #f8fafc;
+  --color-muted:    #94a3b8;
+  --color-accent:   #8BC34A;
+  --color-accent-dark: #a3d964;
+  --color-danger:   #f87171;
+  --shadow:         0 10px 40px -10px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* ── Split Layout ─────────────────────────────────────────── */
+.login-split-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-image-section {
+  display: none;
+  width: 50%;
+  background-image: url('../assets/ev_battery.png');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.login-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 4rem;
+  background: linear-gradient(to top, rgba(17, 24, 39, 0.9) 0%, rgba(17, 24, 39, 0) 100%);
+  color: #fff;
+}
+
+.login-image-overlay h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.login-image-overlay p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.login-form-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  background: var(--color-bg);
+}
+
+@media (min-width: 900px) {
+  .login-image-section { display: block; }
+  .login-form-section { width: 50%; }
+}
+
+/* ── Standard UI Theme Switch ─────────────────────────────── */
+.theme-switch-wrapper {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch {
+  display: inline-block;
+  height: 34px;
+  position: relative;
+  width: 60px;
+}
+
+.theme-switch input {
+  display: none;
+}
+
+.slider {
+  background-color: #cbd5e1;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+}
+
+[data-theme="dark"] .slider {
+  background-color: #334155;
+}
+
+.slider .sun, .slider .moon {
+  width: 16px;
+  height: 16px;
+  z-index: 1;
+}
+.slider .sun { color: #f59e0b; }
+.slider .moon { color: #94a3b8; }
+
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 26px;
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 26px;
+  z-index: 2;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+  background-color: var(--color-surface);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* ── Login Card ───────────────────────────────────────────── */
+.login-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Logo at top */
+.login-logo {
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ── Form Styles ──────────────────────────────────────────── */
+.login-form {
+  text-align: left;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: all 0.2s ease;
+  outline: none;
+}
+.input-group input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.15);
+}
+
+/* Error message */
+.login-error {
+  color: var(--color-danger);
+  font-size: 0.83rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 15px rgba(139, 195, 74, 0.2);
+}
+.login-btn:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 195, 74, 0.3);
+}
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Hint text below form ─────────────────────────────────── */
+.login-hint {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-top: 1.5rem;
+}
+
+/* ── Toggle Password Button ───────────────────────────────── */
+.toggle-password-btn {
+  position: absolute;
+  right: 12px;
+  top: 36px;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+.toggle-password-btn:hover {
+  color: var(--color-text);
+}
+

@@ -1,0 +1,105 @@
+/* ============================================================
+   themes.css — Dashboard Theme System
+   Three themes: Light (default) · Dark · Violet
+   Applied via data-theme attribute on <body>:
+     <body data-theme="light">
+     <body data-theme="dark">
+     <body data-theme="violet">
+   theme.js handles switching and saving preference.
+   ============================================================ */
+
+/* ── LIGHT THEME (default) ───────────────────────────────── */
+[data-theme="light"],
+:root {
+  --bg:           #f8f9fb;        /* very light gray, almost white */
+  --bg-2:         #f1f5f9;
+  --surface:      #ffffff;        /* pure white cards */
+  --surface-2:    #f8fafc;
+  --border:       #e2e8f0;
+  --text:         #0f172a;        /* slate-900 */
+  --text-muted:   #64748b;        /* slate-500 */
+  --accent:       #10b981;        /* vibrant green */
+  --accent-2:     #34d399;
+  --accent-3:     #6ee7b7;
+  --accent-lt:    rgba(16,185,129,0.1);
+  --green:        #10b981;
+  --green-lt:     rgba(16,185,129,0.1);
+  --yellow:       #f59e0b;
+  --yellow-lt:    rgba(245,158,11,0.1);
+  --red:          #ef4444;
+  --red-lt:       rgba(239,68,68,0.1);
+  --blue:         #3b82f6;
+  --blue-lt:      rgba(59,130,246,0.1);
+  --chart-1:      #10b981;
+  --chart-2:      #3b82f6;
+  --chart-3:      #f59e0b;
+  --chart-4:      #8b5cf6;
+  --chart-5:      #ef4444;
+  --chart-6:      #0ea5e9;
+  --shadow:       0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05); /* very soft shadow */
+  --glow:         0 10px 15px -3px rgba(16,185,129,0.05), 0 4px 6px -4px rgba(16,185,129,0.05); /* soft green glow */
+  --bar-bg:       #f1f5f9;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+}
+
+/* ── DARK THEME ───────────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg:           #070a13;
+  --bg-2:         #0c101c;
+  --surface:      #111624;
+  --surface-2:    #181e30;
+  --border:       rgba(255,255,255,0.07);
+  --text:         #f0f2f8;
+  --text-muted:   #8a93a6;
+  --accent:       #3b82f6;        /* electric blue */
+  --accent-2:     #60a5fa;
+  --accent-3:     #93c5fd;
+  --accent-lt:    rgba(59,130,246,0.15);
+  --green:        #10b981;
+  --green-lt:     rgba(16,185,129,0.15);
+  --yellow:       #f59e0b;
+  --yellow-lt:    rgba(245,158,11,0.15);
+  --red:          #ef4444;
+  --red-lt:       rgba(239,68,68,0.15);
+  --chart-1:      #3b82f6;
+  --chart-2:      #ef4444;
+  --chart-3:      #10b981;
+  --chart-4:      #f59e0b;
+  --chart-5:      #a78bfa;
+  --chart-6:      #06b6d4;
+  --shadow:       0 8px 32px rgba(0,0,0,0.4);
+  --glow:         0 0 25px rgba(59,130,246,0.15);
+  --bar-bg:       rgba(255,255,255,0.06);
+  --surface-glass: rgba(17, 22, 36, 0.55);
+}
+
+/* ── VIOLET THEME ─────────────────────────────────────────── */
+[data-theme="violet"] {
+  --bg:           #06040c;
+  --bg-2:         #0a0714;
+  --surface:      #0e0a1a;
+  --surface-2:    #151025;
+  --border:       rgba(124,58,237,0.15);
+  --text:         #f2efff;
+  --text-muted:   #928ab8;
+  --accent:       #7c3aed;        /* deep violet */
+  --accent-2:     #a78bfa;
+  --accent-3:     #c4b5fd;
+  --accent-lt:    rgba(124,58,237,0.15);
+  --green:        #10b981;
+  --green-lt:     rgba(16,185,129,0.15);
+  --yellow:       #f59e0b;
+  --yellow-lt:    rgba(245,158,11,0.15);
+  --red:          #ef4444;
+  --red-lt:       rgba(239,68,68,0.15);
+  --chart-1:      #7c3aed;
+  --chart-2:      #ef4444;
+  --chart-3:      #a78bfa;
+  --chart-4:      #f59e0b;
+  --chart-5:      #10b981;
+  --chart-6:      #06b6d4;
+  --shadow:       0 8px 32px rgba(0,0,0,0.5);
+  --glow:         0 0 30px rgba(124,58,237,0.2);
+  --bar-bg:       rgba(255,255,255,0.05);
+  --surface-glass: rgba(14, 10, 26, 0.55);
+}

@@ -1,0 +1,578 @@
+/* ============================================================
+   EV Guardian - Embeddable Battery Feature Module
+   Theme: Corporate Green (#8BC34A) & Dark Blue/Grey (#111827)
+   Font: 'Inter', sans-serif
+   ============================================================ */
+
+/* Light Theme Variables */
+:root {
+  --evg-primary: #8BC34A;
+  --evg-primary-dark: #7cb042;
+  --evg-primary-light: #e7f3d9;
+  --evg-dark: #111827;
+  --evg-dark-muted: #374151;
+  --evg-text: #4b5563;
+  --evg-bg: #ffffff;
+  --evg-surface: #f8fafc;
+  --evg-border: #e2e8f0;
+  
+  --evg-green: #22c55e;
+  --evg-yellow: #f59e0b;
+  --evg-red: #ef4444;
+  --evg-blue: #3b82f6;
+  
+  --evg-glass-bg: rgba(255, 255, 255, 0.7);
+  --evg-glass-border: rgba(255, 255, 255, 0.4);
+  --evg-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+  --evg-body-bg: #f8fafc;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+  --evg-dark: #f8fafc;
+  --evg-dark-muted: #94a3b8;
+  --evg-text: #cbd5e1;
+  --evg-bg: #0f172a;
+  --evg-surface: #1e293b;
+  --evg-border: #334155;
+  --evg-primary-light: rgba(139, 195, 74, 0.15);
+  
+  --evg-glass-bg: rgba(30, 41, 59, 0.7);
+  --evg-glass-border: rgba(255, 255, 255, 0.1);
+  --evg-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+  --evg-body-bg: #0f172a;
+}
+
+body {
+  background-color: var(--evg-body-bg) !important;
+  transition: background-color 0.3s ease;
+}
+
+.evg-battery-module {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--evg-text);
+  line-height: 1.6;
+  background: var(--evg-bg);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--evg-shadow);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.evg-battery-module * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Global Nav / Theme Toggle ───────────────────────────── */
+.evg-global-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(248, 250, 252, 0.85); /* fallback */
+  background: var(--evg-bg);
+  border-bottom: 1px solid var(--evg-glass-border);
+}
+
+[data-theme="dark"] .evg-global-nav {
+  background: rgba(15, 23, 42, 0.85);
+  background: var(--evg-bg);
+}
+
+.evg-global-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--evg-primary);
+}
+
+.evg-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.evg-main-nav a {
+  text-decoration: none;
+  color: var(--evg-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.evg-main-nav a:hover {
+  color: var(--evg-dark);
+}
+
+[data-theme="dark"] .evg-main-nav a:hover {
+  color: #fff;
+}
+
+.evg-main-nav .evg-nav-btn {
+  background: var(--evg-primary);
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.evg-main-nav .evg-nav-btn:hover {
+  background: var(--evg-primary-dark);
+  color: white;
+}
+
+.evg-page-wrapper {
+  padding: 2rem 2rem 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch {
+  display: inline-block;
+  height: 34px;
+  position: relative;
+  width: 60px;
+}
+.theme-switch input { display: none; }
+.slider {
+  background-color: #cbd5e1;
+  bottom: 0; cursor: pointer; left: 0; position: absolute; right: 0; top: 0;
+  transition: .4s;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5px;
+}
+[data-theme="dark"] .slider { background-color: #334155; }
+.slider .sun, .slider .moon { width: 16px; height: 16px; z-index: 1; }
+.slider .sun { color: #f59e0b; }
+.slider .moon { color: #94a3b8; }
+.slider:before {
+  background-color: #fff; bottom: 4px; content: ""; height: 26px; left: 4px;
+  position: absolute; transition: .4s; width: 26px; z-index: 2;
+}
+input:checked + .slider:before { transform: translateX(26px); background-color: #1e293b; }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* ── Main Module Content ─────────────────────────────────── */
+.evg-bat-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left Content */
+.evg-bat-content { max-width: 580px; }
+
+.evg-bat-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--evg-primary-dark);
+  background: var(--evg-primary-light);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+[data-theme="dark"] .evg-bat-tag {
+  color: var(--evg-primary);
+}
+
+.evg-bat-title {
+  font-size: clamp(2.5rem, 4vw, 3.2rem);
+  font-weight: 800;
+  color: var(--evg-dark);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.evg-bat-title span { color: var(--evg-primary); }
+
+.evg-bat-desc {
+  font-size: 1.05rem;
+  color: var(--evg-dark-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.evg-bat-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding: 1rem 1.5rem;
+  background: var(--evg-surface);
+  border: 1px solid var(--evg-border);
+  border-radius: 16px;
+  flex-wrap: wrap;
+}
+
+.evg-stat { display: flex; flex-direction: column; gap: 0.25rem; }
+.evg-num { font-size: 1.5rem; font-weight: 800; color: var(--evg-dark); line-height: 1; }
+.evg-label { font-size: 0.75rem; font-weight: 600; color: var(--evg-text); text-transform: uppercase; letter-spacing: 0.05em; }
+.evg-stat-div { width: 1px; height: 32px; background: var(--evg-border); }
+
+/* Features Grid */
+.evg-bat-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.evg-feat { display: flex; align-items: flex-start; gap: 1rem; }
+.evg-feat-icon {
+  flex-shrink: 0; width: 40px; height: 40px;
+  background: var(--evg-primary-light); color: var(--evg-primary);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.evg-feat-icon svg { width: 20px; height: 20px; }
+.evg-feat-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--evg-dark); margin-bottom: 0.25rem; }
+.evg-feat-text p { font-size: 0.85rem; color: var(--evg-text); line-height: 1.5; }
+
+/* Actions */
+.evg-bat-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.evg-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--evg-primary); color: #fff; text-decoration: none;
+  padding: 0.9rem 1.8rem; border-radius: 999px; font-weight: 600;
+  font-size: 0.95rem; transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(139, 195, 74, 0.25);
+}
+.evg-btn-primary:hover {
+  background: var(--evg-primary-dark); transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(139, 195, 74, 0.35);
+}
+.evg-btn-ghost { color: var(--evg-dark-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+.evg-btn-ghost:hover { color: var(--evg-primary); }
+
+/* ── Right Visual (3D Dashboard) ─────────────────────────── */
+.evg-bat-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  perspective: 1200px;
+}
+
+.evg-hero-card {
+  background: var(--evg-surface);
+  border: 1px solid var(--evg-border);
+  border-radius: 24px; width: 100%; max-width: 440px;
+  box-shadow: var(--evg-shadow);
+  transform-style: preserve-3d;
+  animation: evgCardFloat 6s ease-in-out infinite;
+  position: relative; z-index: 10;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes evgCardFloat {
+  0%, 100% { transform: rotateX(2deg) rotateY(-4deg) translateY(0); }
+  50%      { transform: rotateX(-1deg) rotateY(2deg) translateY(-12px); }
+}
+
+.evg-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--evg-border);
+  background: rgba(0,0,0,0.02); border-radius: 24px 24px 0 0;
+}
+[data-theme="dark"] .evg-card-header { background: rgba(255,255,255,0.02); }
+
+.evg-card-dots { display: flex; gap: 0.4rem; }
+.evg-cd { width: 10px; height: 10px; border-radius: 50%; }
+.evg-cd-red { background: var(--evg-red); }
+.evg-cd-yellow { background: var(--evg-yellow); }
+.evg-cd-green { background: var(--evg-green); }
+
+.evg-card-title-text {
+  font-size: 0.75rem; font-weight: 700; color: var(--evg-dark-muted);
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+.evg-card-live {
+  display: flex; align-items: center; gap: 0.4rem; font-size: 0.7rem; font-weight: 700;
+  color: var(--evg-green); letter-spacing: 0.05em;
+}
+.evg-card-live-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--evg-green);
+  animation: evgBlink 1.5s infinite;
+}
+@keyframes evgBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.evg-card-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Circular Gauges */
+.evg-gauge-row {
+  display: flex; justify-content: space-around; align-items: center;
+}
+.evg-gauge-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  position: relative;
+}
+.evg-circular-chart {
+  display: block; width: 100px; height: 100px;
+}
+.circle-bg {
+  fill: none; stroke: var(--evg-border); stroke-width: 2.5;
+}
+.circle {
+  fill: none; stroke-width: 2.5; stroke-linecap: round;
+  animation: progress 1.5s ease-out forwards;
+}
+@keyframes progress { 0% { stroke-dasharray: 0 100; } }
+.green .circle { stroke: var(--evg-green); }
+.blue .circle { stroke: var(--evg-blue); }
+
+.evg-gauge-text {
+  position: absolute; top: 38px; display: flex; flex-direction: column; align-items: center;
+}
+.evg-gauge-val { font-size: 1.25rem; font-weight: 800; color: var(--evg-dark); line-height: 1; }
+.evg-gauge-lbl { font-size: 0.65rem; color: var(--evg-text); font-weight: 600; text-transform: uppercase; margin-top: 2px;}
+
+/* Cell Simulation Grid */
+.evg-cell-sim {
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--evg-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+[data-theme="dark"] .evg-cell-sim { background: rgba(0,0,0,0.2); }
+
+.evg-cell-sim-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;
+}
+.evg-cm-label { font-size: 0.75rem; color: var(--evg-text); font-weight: 600; }
+
+.evg-cell-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 0.75rem;
+}
+.evg-cell {
+  aspect-ratio: 1; border-radius: 3px; background: var(--evg-border);
+  transition: all 0.3s ease;
+}
+.evg-cell.ok { background: var(--evg-green); opacity: 0.8; }
+.evg-cell.warn { background: var(--evg-yellow); animation: evgPulse 2s infinite; }
+@keyframes evgPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.evg-cell-legend {
+  display: flex; gap: 1rem; font-size: 0.65rem; color: var(--evg-text); font-weight: 500;
+}
+.evg-cell-legend span { display: flex; align-items: center; gap: 4px; }
+.evg-cell-legend .dot { width: 6px; height: 6px; border-radius: 50%; }
+.evg-cell-legend .dot.ok { background: var(--evg-green); }
+.evg-cell-legend .dot.warn { background: var(--evg-yellow); }
+
+/* Bottom Metrics */
+.evg-metrics-row {
+  display: flex; justify-content: space-between;
+  border-top: 1px solid var(--evg-border); padding-top: 1rem;
+}
+.evg-metric-mini { display: flex; flex-direction: column; gap: 0.2rem; }
+.evg-cm-value { font-size: 1.1rem; font-weight: 700; color: var(--evg-dark); }
+.evg-cm-value.warn-text { color: var(--evg-yellow); }
+
+.evg-ct-badge {
+  font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+.evg-ct-safe { background: rgba(34, 197, 94, 0.1); color: var(--evg-green); }
+
+
+/* Background Shapes */
+.evg-shape { position: absolute; border-radius: 50%; z-index: 1; opacity: 0.5; filter: blur(50px); }
+.evg-shape-1 { width: 300px; height: 300px; background: var(--evg-primary-light); top: -50px; right: -50px; }
+.evg-shape-2 { width: 250px; height: 250px; background: rgba(34, 197, 94, 0.1); bottom: -40px; left: -20px; }
+[data-theme="dark"] .evg-shape { opacity: 0.15; }
+
+/* ── Architecture & Feasibility Sections (Upgraded) ──────── */
+.evg-arch-section, .evg-feasibility-section {
+  padding: 5rem 4rem;
+  background: var(--evg-surface);
+  position: relative;
+  z-index: 2;
+  border-radius: 24px;
+  margin-top: 2rem;
+  border: 1px solid var(--evg-border);
+  box-shadow: var(--evg-shadow);
+}
+
+.evg-feasibility-section {
+  background: var(--evg-bg);
+  margin-bottom: 2rem;
+}
+
+.evg-arch-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.evg-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Glassmorphism style cards */
+.evg-layer-card {
+  background: var(--evg-glass-bg);
+  border: 1px solid var(--evg-glass-border);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.evg-layer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px -5px rgba(139, 195, 74, 0.15);
+  border-color: var(--evg-primary);
+}
+
+.evg-layer-num {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--evg-primary-light);
+  opacity: 0.3;
+  line-height: 1;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+.evg-layer-card:hover .evg-layer-num {
+  opacity: 0.6;
+}
+
+.evg-layer-content {
+  position: relative;
+  z-index: 1;
+}
+
+.evg-layer-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--evg-dark);
+  margin-bottom: 1.25rem;
+}
+
+.evg-layer-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.evg-layer-card li {
+  font-size: 0.85rem;
+  color: var(--evg-text);
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.4;
+}
+
+.evg-layer-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--evg-primary);
+  font-weight: bold;
+}
+
+.evg-feasibility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.evg-feas-card {
+  background: var(--evg-glass-bg);
+  border: 1px solid var(--evg-glass-border);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.evg-feas-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--evg-primary);
+  box-shadow: 0 10px 30px -10px rgba(139, 195, 74, 0.2);
+}
+
+.evg-feas-icon {
+  width: 54px;
+  height: 54px;
+  background: var(--evg-primary-light);
+  color: var(--evg-primary);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.evg-feas-card:hover .evg-feas-icon {
+  transform: scale(1.1);
+}
+
+.evg-feas-icon svg { width: 26px; height: 26px; }
+.evg-feas-card h4 { font-size: 1rem; font-weight: 700; color: var(--evg-dark); margin-bottom: 0.75rem; }
+.evg-feas-card p { font-size: 0.85rem; color: var(--evg-text); line-height: 1.6; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .evg-bat-inner { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 2rem; }
+  .evg-bat-content { max-width: 100%; text-align: center; }
+  .evg-bat-stats { justify-content: center; }
+  .evg-bat-features { text-align: left; }
+  .evg-bat-actions { justify-content: center; }
+  .evg-arch-section, .evg-feasibility-section { padding: 3rem 2rem; }
+}
+@media (max-width: 640px) {
+  .evg-page-wrapper { padding: 1rem; }
+  .evg-global-nav { 
+    flex-direction: column; 
+    padding: 1rem; 
+    gap: 1rem; 
+  }
+  .evg-main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .evg-bat-inner { padding: 2rem 1.5rem; }
+  .evg-bat-features { grid-template-columns: 1fr; }
+  .evg-arch-section, .evg-feasibility-section { padding: 2rem 1.5rem; }
+}

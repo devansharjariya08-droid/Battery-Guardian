@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EV Guardian - Battery Module</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/landing.css"/>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Inter', sans-serif;">
+
+  <!-- Global Theme Toggle & Navigation -->
+  <div class="evg-global-nav">
+    <div class="evg-global-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="7" width="18" height="10" rx="2"/>
+        <path d="M22 11v2"/>
+        <path d="M7 10v4M10 12h2M14 10v4"/>
+      </svg>
+      EV Guardian
+    </div>
+    
+    <nav class="evg-main-nav">
+      <a href="#home">Home</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#feasibility">Feasibility</a>
+      <a href="login.html" class="evg-nav-btn">Access Dashboard</a>
+    </nav>
+
+    <div class="theme-switch-wrapper">
+      <label class="theme-switch" for="globalCheckbox">
+        <input type="checkbox" id="globalCheckbox" />
+        <div class="slider round">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <!-- Minimal wrapper to simulate the main website's layout -->
+  <div class="evg-page-wrapper">
+    
+    <!-- ========================================================================= -->
+    <!-- BEGIN EV GUARDIAN BATTERY MODULE (EMBEDDABLE)                             -->
+    <!-- Copy everything inside this section to embed in the broader website       -->
+    <!-- ========================================================================= -->
+    <section class="evg-battery-module" id="home">
+      <div class="evg-bat-inner">
+        
+        <!-- Left Content -->
+        <div class="evg-bat-content">
+          <div class="evg-bat-tag">Core Technology Pillar</div>
+          <h2 class="evg-bat-title">
+            Battery <span>Guardian</span>
+          </h2>
+          <p class="evg-bat-desc">
+            The world's first ESP32-based platform combining NASA-trained machine learning with real-time telemetry. See state-of-health, thermal risk, and remaining useful life before failures occur.
+          </p>
+          
+          <div class="evg-bat-stats">
+            <div class="evg-stat"><span class="evg-num">2s</span><span class="evg-label">Cloud Sync Rate</span></div>
+            <div class="evg-stat-div"></div>
+            <div class="evg-stat"><span class="evg-num">94%</span><span class="evg-label">NASA ML Accuracy</span></div>
+            <div class="evg-stat-div"></div>
+            <div class="evg-stat"><span class="evg-num">4</span><span class="evg-label">On-Device Models</span></div>
+          </div>
+
+          <!-- Uniqueness / Features Grid -->
+          <div class="evg-bat-features">
+            <div class="evg-feat">
+              <div class="evg-feat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div class="evg-feat-text">
+                <h4>Live SoH & RUL</h4>
+                <p>Cycle-accurate Remaining Useful Life prediction.</p>
+              </div>
+            </div>
+            <div class="evg-feat">
+              <div class="evg-feat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+              </div>
+              <div class="evg-feat-text">
+                <h4>Anomaly Detection</h4>
+                <p>Continuous ML scoring to spot abnormal discharge.</p>
+              </div>
+            </div>
+            <div class="evg-feat">
+              <div class="evg-feat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </div>
+              <div class="evg-feat-text">
+                <h4>Edge-First Inference</h4>
+                <p>No cloud dependency for critical safety throttling.</p>
+              </div>
+            </div>
+            <div class="evg-feat">
+              <div class="evg-feat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              </div>
+              <div class="evg-feat-text">
+                <h4>Cost Disruptive</h4>
+                <p>~$15 enterprise-grade hardware vs $5k traditional BMS.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="evg-bat-actions">
+            <a href="login.html" class="evg-btn-primary">View Integrations</a>
+            <a href="#" class="evg-btn-ghost">API Documentation →</a>
+          </div>
+        </div>
+
+        <!-- Right Visual (3D Live Dashboard) -->
+        <div class="evg-bat-visual">
+          <div class="evg-hero-card" id="evgHeroCard3d">
+            <div class="evg-card-header">
+              <div class="evg-card-dots">
+                <div class="evg-cd evg-cd-red"></div><div class="evg-cd evg-cd-yellow"></div><div class="evg-cd evg-cd-green"></div>
+              </div>
+              <span class="evg-card-title-text">Edge Monitor v2.1</span>
+              <div class="evg-card-live"><span class="evg-card-live-dot"></span>LIVE</div>
+            </div>
+            
+            <div class="evg-card-body">
+              
+              <!-- Top Row: Circular Gauges -->
+              <div class="evg-gauge-row">
+                <div class="evg-gauge-item">
+                  <svg viewBox="0 0 36 36" class="evg-circular-chart green">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke-dasharray="94, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  </svg>
+                  <div class="evg-gauge-text">
+                    <span class="evg-gauge-val">93.8%</span>
+                    <span class="evg-gauge-lbl">SoH (NASA)</span>
+                  </div>
+                </div>
+
+                <div class="evg-gauge-item">
+                  <svg viewBox="0 0 36 36" class="evg-circular-chart blue">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke-dasharray="78, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  </svg>
+                  <div class="evg-gauge-text">
+                    <span class="evg-gauge-val">78.4%</span>
+                    <span class="evg-gauge-lbl">Charge</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mid Row: Cell Grid Simulation -->
+              <div class="evg-cell-sim">
+                <div class="evg-cell-sim-header">
+                  <span class="evg-cm-label">Cell Array Status</span>
+                  <span class="evg-ct-badge evg-ct-safe">✓ SAFE</span>
+                </div>
+                <div class="evg-cell-grid">
+                  <!-- 16 cells -->
+                  <div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div>
+                  <div class="evg-cell ok"></div><div class="evg-cell warn"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div>
+                  <div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div>
+                  <div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div><div class="evg-cell ok"></div>
+                </div>
+                <div class="evg-cell-legend">
+                  <span><i class="dot ok"></i> Optimal</span>
+                  <span><i class="dot warn"></i> +1.2°C Variance</span>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Simple metrics -->
+              <div class="evg-metrics-row">
+                <div class="evg-metric-mini">
+                  <span class="evg-cm-label">Voltage</span>
+                  <span class="evg-cm-value">11.54 V</span>
+                </div>
+                <div class="evg-metric-mini">
+                  <span class="evg-cm-label">Temp</span>
+                  <span class="evg-cm-value warn-text">36.5 °C</span>
+                </div>
+                <div class="evg-metric-mini">
+                  <span class="evg-cm-label">Anomaly</span>
+                  <span class="evg-cm-value">0.021</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- Decorative Background Elements -->
+          <div class="evg-shape evg-shape-1"></div>
+          <div class="evg-shape evg-shape-2"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================================= -->
+    <!-- END EV GUARDIAN BATTERY MODULE                                            -->
+    <!-- ========================================================================= -->
+
+    <!-- ========================================================================= -->
+    <!-- BEGIN EV GUARDIAN ARCHITECTURE & FEASIBILITY                              -->
+    <!-- ========================================================================= -->
+    <section class="evg-arch-section" id="architecture">
+      <div class="evg-arch-header">
+        <div class="evg-bat-tag">System Architecture</div>
+        <h2 class="evg-bat-title">The 5-Layer <span>Solution Approach</span></h2>
+      </div>
+      
+      <div class="evg-arch-grid">
+        <!-- Layer 1 -->
+        <div class="evg-layer-card">
+          <div class="evg-layer-num">1</div>
+          <div class="evg-layer-content">
+            <h3>Physical Hardware</h3>
+            <ul>
+              <li>INA219 Voltage & Current Sensing</li>
+              <li>NTC Temperature Monitoring</li>
+              <li>TP4056 Smart Charging</li>
+              <li>MOSFET Load Simulation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="evg-layer-card">
+          <div class="evg-layer-num">2</div>
+          <div class="evg-layer-content">
+            <h3>Edge Brain (ESP32)</h3>
+            <ul>
+              <li>ESP32 Main Controller</li>
+              <li>FreeRTOS Multi-Tasking</li>
+              <li>SoC & SoH AI Prediction</li>
+              <li>Fast Inference (12-15ms)</li>
+              <li>Adaptive PWM Control</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="evg-layer-card">
+          <div class="evg-layer-num">3</div>
+          <div class="evg-layer-content">
+            <h3>Cloud Backend</h3>
+            <ul>
+              <li>HiveMQ MQTT Comm</li>
+              <li>FastAPI Data Processing</li>
+              <li>Firebase Realtime DB</li>
+              <li>REST API Services</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Layer 4 -->
+        <div class="evg-layer-card">
+          <div class="evg-layer-num">4</div>
+          <div class="evg-layer-content">
+            <h3>Smart Web Dashboard</h3>
+            <ul>
+              <li>Live SoC / SoH / Range</li>
+              <li>Real-Time Gauges</li>
+              <li>Trend Analytics Charts</li>
+              <li>Drive Mode Control</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Layer 5 -->
+        <div class="evg-layer-card">
+          <div class="evg-layer-num">5</div>
+          <div class="evg-layer-content">
+            <h3>Offline Output System</h3>
+            <ul>
+              <li>OLED Live Display</li>
+              <li>RGB Health Indicators</li>
+              <li>Green/Yellow/Red Alerts</li>
+              <li>Fully Offline Operation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="evg-feasibility-section" id="feasibility">
+      <div class="evg-arch-header">
+        <div class="evg-bat-tag">Feasibility & Viability</div>
+        <h2 class="evg-bat-title">Built for Real-World <span>Deployment</span></h2>
+      </div>
+      
+      <div class="evg-feasibility-grid">
+        <div class="evg-feas-card">
+          <div class="evg-feas-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          </div>
+          <h4>Hardware Cost</h4>
+          <p>All components &lt; ₹5,000, widely available from local suppliers.</p>
+        </div>
+        <div class="evg-feas-card">
+          <div class="evg-feas-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+          </div>
+          <h4>Proven ML Model</h4>
+          <p>Trained on the NASA Battery Dataset — a global industry benchmark.</p>
+        </div>
+        <div class="evg-feas-card">
+          <div class="evg-feas-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+          </div>
+          <h4>On-Device Inference</h4>
+          <p>TFLite Micro tested and working at an ultra-low 12–15ms latency.</p>
+        </div>
+        <div class="evg-feas-card">
+          <div class="evg-feas-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <h4>Robust Firmware</h4>
+          <p>FreeRTOS supports 5 concurrent tasks without priority inversion.</p>
+        </div>
+        <div class="evg-feas-card">
+          <div class="evg-feas-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline><polyline points="7.5 19.79 9 18.92"></polyline><polyline points="16.5 19.79 15 18.92"></polyline><polyline points="12 22 12 17"></polyline><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <h4>Infinite Scalability</h4>
+          <p>Electrochemistry is identical from a single cell to a full EV pack.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ========================================================================= -->
+    <!-- END EV GUARDIAN ARCHITECTURE & FEASIBILITY                                -->
+    <!-- ========================================================================= -->
+
+    <!-- Access Dashboard CTA -->
+    <section class="evg-cta-section" style="text-align: center; padding: 4rem 2rem; background: var(--evg-bg); border-top: 1px solid var(--evg-border);">
+      <h2 class="evg-bat-title" style="margin-bottom: 1rem;">Ready to monitor your EV?</h2>
+      <p style="color: var(--evg-text); margin-bottom: 2rem;">Access the live real-time AI dashboard to track your battery health.</p>
+      <a href="login.html" class="evg-btn-primary" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Access Dashboard</a>
+    </section>
+
+  </div>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
